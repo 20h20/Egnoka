@@ -24,7 +24,7 @@ jobs:
           protocol: ftp
           port: 21
           local-dir: ./
-          server-dir: /www/web/wp-content/themes/Egnoka/
+          server-dir: /www/wp-content/themes/Egnoka/
           exclude: |
             **/.git*
             **/.git*/**
