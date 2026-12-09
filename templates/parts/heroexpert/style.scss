@@ -1,0 +1,57 @@
+@import "../../../src/scss/partials/variables";
+
+/* -------------------------------
+HERO EXPERT COMPONENT
+------------------------------- */
+.cbo-heroexpert{
+    .herosimple-content{
+        .content-picture{
+            width: 5rem;
+            height: 5rem;
+            border-radius: 99rem;
+            overflow: hidden;
+            margin: 0 auto 1.25rem;
+        }
+        .content-title{
+            margin-bottom: 1.875rem;
+        }
+        .content-localization{
+            margin: 1.875rem 0 0 0;
+        }
+        .content-linkedin{
+            box-shadow: 0 0 0 0.0625rem $colorgold inset;
+            color: $colorgold;
+            min-width: 3.75rem;
+            width: 3.75rem;
+            height: 3.75rem;
+            border-radius: 99rem;
+            font-size: 1.5rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 1.875rem auto 0;
+        }
+    }
+}
+
+/* -------------------------------
+MEDIUM SCREENS
+------------------------------- */
+@media (min-width: $screen-md-min){
+    .cbo-heroexpert{
+        .herosimple-content{
+            .content-picture{
+                width: 7.5rem;
+                height: 7.5rem;
+            }
+            .content-linkedin{
+                transition: all .4s;
+
+                &:hover{
+                    box-shadow: 0 0 0 3.75rem $colorgold inset;
+                    color: $colorwhite;
+                }
+            }
+        }
+    }
+}

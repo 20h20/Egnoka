@@ -1,0 +1,125 @@
+@import "../../../src/scss/partials/variables";
+
+/* -------------------------------
+PARTNERS COMPONENT
+------------------------------- */
+.cbo-partners{
+  background: $colorbeige;
+  position: relative;
+
+  &:before{
+    content: '';
+    background: url(../../img/butterfly-red.png) no-repeat;
+    position: absolute;
+    top: -1.625rem;
+    right: 1.25rem;
+    width: 4.375rem;
+    height: 5.125rem;
+    background-size: contain;
+  }
+  .partners-inner.cbo-container{
+    overflow: hidden;
+  }
+  .partners-title{
+    text-align: center;
+    margin-bottom: 1.875rem;
+  }
+  .partners-chapo{
+    text-align: center;
+    margin: 0 auto 3.125rem;
+  }
+  .partners-container{
+    margin-bottom: -1.25rem;
+  }
+  .partners-list{
+    margin: 1.25rem 0;
+
+    &:not(.slick-slider){
+      display: flex;
+      overflow: hidden;
+
+      .list-el{
+        width: 50%;
+        min-width: 50%;
+        height: 5rem;
+        margin: 0 0.625rem;
+      }
+    }
+    .slick-list{
+      overflow: visible;
+
+      .slick-track{
+        align-items: center;
+
+        .slick-slide{
+          height: 6.25rem;
+          margin: 0 0.625rem;
+        }
+      }
+    }
+    &.reverse{
+      transform: scaleX(-1);
+
+      .list-el {
+        transform: scaleX(-1);
+      }
+    }
+    .list-el{
+      height: 100%;
+
+      .el-inner{
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        padding: 0.875rem;
+        height: 100%;
+        background: $colorwhite;
+        border-radius: $bordersmall;
+
+        img{
+          position: relative;
+        }
+      }
+    }
+  }
+}
+
+/* -------------------------------
+MEDIUM SCREENS
+------------------------------- */
+@media (min-width:$screen-md-min) {
+  .cbo-partners{
+    .partners-inner.cbo-container{
+      max-width: 100%;
+    }
+    .partners-list{
+      &:not(.slick-slider){
+        .list-el{
+          width: 20%;
+          min-width: 20%;
+        }
+      }
+      .list-el{
+        .el-inner{
+          padding: 1.25rem;
+        }
+      }
+    }
+  }
+}
+
+/* -------------------------------
+LARGE SCREENS
+------------------------------- */
+@media (min-width:$screen-lg-min) {
+  .cbo-partners{
+    .partners-list{
+      &:not(.slick-slider){
+        .list-el{
+          width: 15%;
+          min-width: 15%;
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,90 @@
+html {
+	min-height:100%;
+
+	&.html--hidden{
+		overflow: hidden;
+	}
+}
+body {
+	&:not(.wp-admin){
+		color: $colorbluedark;
+		font-size: 1rem;
+		line-height: 1.5rem;
+		font-family: $fontprimary;
+		font-weight: 500;
+		width: 100%;
+		min-height: 100%;
+		text-rendering: geometricPrecision;
+		margin: 0;
+		hyphens: initial;
+		font-weight: normal;
+
+		#wpadminbar{
+			top: inherit;
+			bottom: 0;
+		}
+	}
+}
+*{
+	box-sizing: border-box;
+
+	&:focus {
+		outline:none;
+	}
+}
+p{
+	margin: 0;
+}
+button{
+	background: none;
+	border: none;
+	padding: 0;
+}
+figure{
+	margin: 0;
+}
+.cbo-page{
+	section{
+		&:first-child{
+			.cbo-container{
+				&:not(.container--padding){
+					margin-top: 4.375rem;
+				}
+			}
+		}
+	}
+	&.page--single{
+		.cbo-text {
+			.cbo-container {
+				max-width: 76.75rem;
+			}
+		}
+	}
+}
+
+/* -------------------------------
+SMALL SCREENS
+------------------------------- */
+@media (min-width: $screen-sm-min){
+	.cbo-page{
+		section{
+			&.cbo-contact {
+				.cbo-container{
+					margin-top: 0 !important;
+				}
+			}
+		}
+	}
+}
+
+/* -------------------------------
+MEDIUM SCREENS
+------------------------------- */
+@media (min-width: $screen-md-min){
+	body {
+		&:not(.wp-admin){
+			font-size: 1.125rem;
+			line-height: 1.625rem;
+		}
+	}
+}

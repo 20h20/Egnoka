@@ -1,0 +1,90 @@
+@import "../../../src/scss/partials/variables";
+
+/* -------------------------------
+BLOCS COMPARATIFS COMPONENT
+------------------------------- */
+.cbo-blocompare{
+  .blocompare-title{
+    text-align: center;
+  }
+
+  .blocompare-list{
+    margin-top: 5rem;
+
+    .list-el{
+      margin: 2.5rem 0;
+
+      .el-inner{
+        background: $colorbluedark;
+        border-radius: $bordersmall;
+        color: $colorwhite;
+        padding: 0 1.25rem 1.25rem 1.25rem;
+
+        .inner-picture{
+          display: block;
+          width: 3.75rem;
+          height:3.75rem;
+          border-radius: 99rem;
+          overflow: hidden;
+          margin: 0 auto;
+          top: -1.875rem;
+        }
+        .inner-title{
+          text-align: center;
+          margin-bottom: 1.875rem;
+          font-family: $fontsecondary;
+          font-weight: bold;
+        }
+      }
+    }
+  }
+}
+
+/* -------------------------------
+SMALL SCREENS
+------------------------------- */
+@media (min-width:$screen-sm-min) {
+  .cbo-blocompare{
+    .blocompare-list{
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      margin: 5rem -0.9375rem 0;
+
+      .list-el{
+        width: 50%;
+        max-width: 40.625rem;
+        margin: 0;
+        padding: 0 0.9375rem;
+
+        .el-inner{
+          height: 100%;
+        }
+      }
+    }
+  }
+}
+
+/* -------------------------------
+MEDIUM SCREENS
+------------------------------- */
+@media (min-width:$screen-md-min) {
+  .cbo-blocompare{
+    .blocompare-list{
+      margin-top: 5.625rem;
+
+      .list-el{
+        .el-inner{
+          .inner-picture{
+            width: 5rem;
+            height:5rem;
+            top: -2.5rem;
+          }
+          .inner-title{
+            margin-bottom: 2.5rem;
+          }
+        }
+      }
+    }
+  }
+}

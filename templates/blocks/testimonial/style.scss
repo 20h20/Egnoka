@@ -1,0 +1,23 @@
+@import "../../../src/scss/partials/variables";
+
+/* -------------------------------
+TESTIMONIAL COMPONENT
+------------------------------- */
+.cbo-testimonial{
+}
+
+/* -------------------------------
+SMALL SCREENS
+------------------------------- */
+@media (min-width:$screen-sm-min) {
+    .cbo-testimonial{
+    }
+}
+
+/* -------------------------------
+MEDIUM SCREENS
+------------------------------- */
+@media (min-width:$screen-md-min) {
+    .cbo-testimonial{
+    }
+}

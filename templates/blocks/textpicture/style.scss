@@ -1,0 +1,185 @@
+@import "../../../src/scss/partials/variables";
+
+/* -------------------------------
+TEXT PICTURE COMPONENT
+------------------------------- */
+.cbo-textpicture {
+  position: relative;
+
+  &.textpicture--beige{
+    background: $colorbeige;
+    border-radius: $borderstandard;
+    width: calc(100% - 2rem);
+    margin-left: 1rem;
+
+    .textpicture-picture{
+      .picture-shape{
+        path{
+          fill: $colorbeige;
+        }
+      }
+    }
+    .textpicture-path{
+      left: -1rem;
+      top: 1.25rem;
+    }
+  }
+  .textpicture-picture{
+    padding-bottom: 65%;
+    margin-bottom: 1.875rem;
+    overflow: hidden;
+    border-radius:  $borderstandard;
+
+    .picture-shape{
+      position: absolute;
+      z-index: 1;
+      width: 3.75rem;
+      height: 3.75rem;
+
+      path{
+        fill: $colorwhite;
+      }
+      &.shape--top{
+        top: -0.0625rem;
+        left: -0.0625rem;
+      }
+      &.shape--bottom{
+        bottom: -0.0625rem;
+        right: -0.0625rem;
+      }
+    }
+  }
+
+  .textpicture-content{
+    .content-uptitle{
+      margin-bottom: 0.875rem;
+    }
+    .content-title {
+      margin-bottom: 1.875rem;
+    }
+  }
+  .textpicture-path{
+    position: absolute;
+    top: -2.1875rem;
+    left: 0;
+    z-index: 1;
+    width: 3.375rem;
+  }
+}
+
+/* -------------------------------
+SMALL SCREENS
+------------------------------- */
+@media (min-width: $screen-sm-min) {
+  .cbo-textpicture {
+    &.textpicture--beige{
+      .textpicture-path{
+        top: 1.5rem;
+      }
+    }
+    .textpicture-path{
+      top: -4.75rem;
+      width: 5.625rem;
+    }
+  }
+}
+
+/* -------------------------------
+MEDIUM SCREENS
+------------------------------- */
+@media (min-width: $screen-md-min) {
+  .cbo-textpicture {
+    &.textpicture--beige{
+      border-radius: $borderbig;
+    }
+    .textpicture-inner{
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+    }
+    .textpicture-picture{
+      width: 50%;
+      margin-bottom: 0;
+      padding-bottom: 32%;
+
+        .picture-shape{
+          width: 5.625rem;
+          height: 5.625rem;
+        }
+        &.cbo-picture-contain{
+          padding-bottom: 0;
+          height: auto;
+          border-radius: 0;
+
+          .picture-shape{
+            display: none;
+          }
+          img{
+            height: auto;
+            border-radius: $bordersmall;
+            position: relative;
+          }
+        }
+    }
+    .textpicture-content {
+      display: flex;
+      align-items: center;
+      width: 50%;
+      padding: 3.125rem 0 3.125rem 3.125rem;
+    }
+    .textpicture-path{
+      top: -2.5rem;
+    }
+    &.textpicture--reverse{
+      .textpicture-inner{
+        flex-direction: row-reverse;
+      }
+      .textpicture-content {
+        padding: 3.125rem 3.125rem 3.125rem 0;
+      }
+      .textpicture-path{
+        left: inherit;
+        right: 0;
+        transform: scaleX(-1);
+      }
+    }
+  }
+}
+
+/* -------------------------------
+LARGE SCREENS
+------------------------------- */
+@media (min-width: $screen-lg-min) {
+  .cbo-textpicture {
+    .textpicture-path{
+      top: -6.25rem;
+      width: 8.125rem;
+    }
+  }
+}
+
+/* -------------------------------
+XLARGE SCREENS
+------------------------------- */
+@media (min-width: $screen-xl-min) {
+  .cbo-textpicture {
+    .textpicture-path{
+      top: -4.375rem;
+      width: 10.625rem;
+    }
+    .textpicture-picture{
+      .picture-shape{
+        width: 7.5rem;
+        height: 7.5rem;
+      }
+    }
+    .textpicture-content {
+      padding: 3.75rem 0 3.75rem 9.375rem;
+    }
+    &.textpicture--reverse{
+      .textpicture-content {
+        padding: 3.75rem 9.375rem 3.75rem 0;
+      }
+    }
+  }
+}

@@ -1,0 +1,32 @@
+@import "../../../src/scss/partials/variables";
+
+/* -------------------------------
+EXPERTS COMPONENT
+------------------------------- */
+.cbo-experts{
+  .experts-head{
+    .experts-button{
+      margin-top: 1.875rem;
+    }
+  }
+  .experts-list{
+    margin-top: 3.125rem;
+  }
+}
+
+/* -------------------------------
+SMALL SCREENS
+------------------------------- */
+@media (min-width: $screen-sm-min){
+  .cbo-experts{
+    .experts-head{
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+
+      .experts-button{
+        margin: 0 0 0 1.875rem;
+      }
+    }
+  }
+}

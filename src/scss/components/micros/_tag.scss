@@ -1,0 +1,21 @@
+/* -------------------------------
+TAG COMPONENT
+------------------------------- */
+.cbo-tag{
+	height: 2rem;
+	width: fit-content;
+	color: $colorgold;
+	border-radius: 1584px;
+	border: 0.0625rem solid $colorgold;
+	font-size: 0.875rem;
+	display: inline-flex;
+	justify-content: center;
+	align-items: center;
+	padding: 0 1rem;
+
+	.tag-icon{
+		width: 1rem;
+		height: 1rem;
+		margin-right: 0.375rem;
+	}
+}

@@ -1,0 +1,120 @@
+@import "../../../src/scss/partials/variables";
+
+/* -------------------------------
+EXPERT BLOC MICRO COMPONENT
+------------------------------- */
+.experts-list{
+	margin-top: 3.125rem;
+
+	.list-el{
+		&:last-child{
+			.el-inner{
+				border-bottom: 0.0625rem solid $colorbeige;
+			}
+		}
+		.el-inner{
+			padding: 1.5rem 0;
+			border-top: 0.0625rem solid $colorbeige;
+			text-align: center;
+ 
+			.inner-user{
+				margin-bottom: 0.875rem;
+
+				.user-picture{
+					width: 5rem;
+					height: 5rem;
+					border-radius: 99rem;
+					overflow: hidden;
+					margin: 0 auto 1.25rem;
+				}
+				.user-name{
+					font-weight: bold;
+				}
+			}
+			.inner-links{
+				margin-top: 0.875rem;
+				display: flex;
+				justify-content: center;
+
+				.links-linkedin{
+					box-shadow: 0 0 0 0.0625rem $colorgold inset;
+					color: $colorgold;
+					min-width: 3.75rem;
+					width: 3.75rem;
+					height: 3.75rem;
+					border-radius: 99rem;
+					font-size: 1.5rem;
+					display: flex;
+					align-items: center;
+					justify-content: center;
+					margin-left: 0.625rem;
+				}
+			}
+		}
+	}
+}
+
+/* -------------------------------
+SMALL SCREENS
+------------------------------- */
+@media (min-width: $screen-sm-min) {
+	.experts-list{
+		.list-el{
+			.el-inner{
+				display: flex;
+				text-align: left;
+				align-items: center;
+				justify-content: space-between;
+				width: 100%;
+
+				.inner-user{
+					width: 35%;
+					margin-bottom: 0;
+					display: flex;
+					align-items: center;
+
+					.user-picture{
+						margin: 0 1rem 0 0;
+					}
+				}
+				.inner-localization{
+					width: 30%;
+					text-align: center;
+				}
+				.inner-links{
+					margin-top: 0;
+					width: 35%;
+					justify-content: flex-end;
+				}
+			}
+		}
+	}
+}
+
+/* -------------------------------
+MEDIUM SCREENS
+------------------------------- */
+@media (min-width: $screen-md-min) {
+	.experts-list{
+		.list-el{
+			.el-inner{
+				.inner-user{
+					.user-picture{
+						width: 7.5rem;
+						height: 7.5rem;
+					}
+				}
+				.inner-links{
+					.links-linkedin{
+						transition: all .4s;
+
+						&:hover{
+							box-shadow: 0 0 0 3.75rem $colorgold inset;
+							color: $colorwhite;
+						}
+					}
+				}
+			}
+		}
+	}
+}

@@ -1,0 +1,60 @@
+@import "../../../src/scss/partials/variables";
+
+/* -------------------------------
+RELATION COMPONENT
+------------------------------- */
+.cbo-casestudies{
+  &.casestudies--beige{
+    background: $colorbeige;
+    border-radius: $borderstandard;
+
+    .list-el {
+      .el-inner {
+        .el-picture {
+          .picture-shape {
+            path{
+              fill: $colorbeige;
+            }
+          }
+        }
+      }
+    }
+  }
+  .casestudies-head{
+    .casestudies-button{
+      margin-top: 1.875rem;
+    }
+  }
+  .casestudies-list{
+    margin: 2.5rem -0.625rem -0.625rem -0.625rem;
+
+    .slick-list{
+      width: 100%;
+    }
+  }
+}
+
+/* -------------------------------
+MEDIUM SCREENS
+------------------------------- */
+@media (min-width: $screen-md-min){
+  .cbo-casestudies{
+    &.casestudies--beige{
+      border-radius: $borderbig;
+      width: calc(100% - 2rem);
+      margin-left: 1rem;
+    }
+    .casestudies-head{
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+
+      .casestudies-button{
+        margin: 0 0 0 1.875rem;
+      }
+    }
+    .casestudies-list{
+      margin: 2.8125rem -0.9375rem 0 -0.9375rem;
+    }
+  }
+}

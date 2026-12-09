@@ -1,0 +1,49 @@
+<?php
+	get_header();
+?>
+
+<div class="cbo-page page--archive">
+	<section class="cbo-herosimple">
+		<div class="herosimple-inner cbo-container container--nomargin container--padding">
+			<div class="herosimple-content">
+				<h1 class="content-title cbo-title-1 slide-up" itemprop="headline">
+					<?php single_cat_title(); ?>
+					<?php if (is_paged()): ?>
+						<span class="title-page slide-up">Page numéro <?php echo max(1, get_query_var('paged')); ?></span>
+					<?php endif; ?>
+				</h1>
+
+				<?php if ( ! is_paged() ) : ?>
+					<div class="content-text cbo-cms cbo-chapo slide-up">
+						<?php echo category_description(); ?>
+					</div>
+				<?php endif; ?>
+			</div>
+		</div>
+	</section>
+
+	<section class="cbo-articles">
+		<div class="articles-inner cbo-container">
+
+			<?php
+				get_part('filters/template');
+			?>
+
+			<div class="articles-list">
+				<?php
+					global $post;
+					if (have_posts()) :
+					while (have_posts()) : the_post();
+						get_part('article/template');
+					endwhile;
+					echo page_navi();
+					endif;
+				?>
+			</div>
+		</div>
+	</section>
+</div>
+
+<?php
+	get_footer();
+?>

@@ -1,0 +1,176 @@
+@import "../../../src/scss/partials/variables";
+
+/* -------------------------------
+CONTACT COMPONENT
+------------------------------- */
+.cbo-contact{
+    .contact-inner{
+        display: flex;
+        flex-wrap: wrap;
+        flex-direction: column-reverse;
+    }
+    .contact-content{
+        .contact-title{
+            margin-bottom: 1.875rem;
+        }
+        .contact-chapo{
+            margin-bottom: 1.875rem;
+        }
+        .contact-list{
+            .list-el{
+                display: flex;
+                align-items: center;
+                margin: 1.5rem 0;
+
+                &:last-child{
+                    margin-bottom: 0;
+                }
+                i{
+                    color: $colorgold;
+                    margin-right: 1.5rem;
+                }
+                .el-content{
+                    color: $colorbluedark;
+                }
+                a{
+                    text-decoration: underline;
+                }
+            }
+        }
+    }
+    .contact-form{
+        background: $colorgold;
+        margin-top: 1.875rem;
+        border-radius: $borderstandard;
+        padding: 2.5rem 1.25rem;
+        color: $colorwhite;
+        position: relative;
+
+        &:before{
+            content: '';
+            background: url(../../img/butterfly-orange.png) no-repeat;
+            position: absolute;
+            bottom: -1.625rem;
+            right: -1.25rem;
+            width: 5.75rem;
+            height: 5.125rem;
+            background-size: contain;
+          }
+    }
+    .contact-path{
+        display: none;
+    }
+}
+
+/* -------------------------------
+MEDIUM SCREENS
+------------------------------- */
+@media (min-width:$screen-md-min) {
+    .cbo-contact{
+        position: relative;
+        overflow: hidden;
+
+        &:after{
+            content: '';
+            background: $colorgold url(../../img/contact-shape.svg) no-repeat left;
+            border-radius: 0 $borderbig $borderbig 0;
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: calc(50% - -2.5rem);
+            height: 100%;
+        }
+        .contact-inner.cbo-container{
+            flex-direction: inherit;
+            z-index: 1;
+            align-items: center;
+            margin-bottom: 0;
+        }
+        .contact-content{
+            width: 50%;
+            padding-left: 4.375rem;
+        }
+        .contact-form{
+            margin-top: 0;
+            background: none;
+            width: 50%;
+            padding: 2.5rem 0;
+            position: initial;
+
+            &:before{
+                bottom: 0;
+                right: inherit;
+                left: 50%;
+                margin-left: -3.3125rem;
+            }
+        }
+        .contact-path{
+            position: absolute;
+            bottom: -5rem;
+            right: 0;
+            display: block;
+            transform: rotate(50deg);
+            width: 45%;
+            opacity: .1;
+
+            .path-inner {
+              fill: none;
+              stroke: $colorgold;
+              stroke-miterlimit: 10;
+              stroke-width: 1.1875rem;
+              stroke-dasharray: 2000;
+              stroke-dashoffset: 2000;
+              transition: stroke-dashoffset 4s ease-out;
+            }
+        }
+    }
+}
+
+/* -------------------------------
+LARGE SCREENS
+------------------------------- */
+@media (min-width:$screen-lg-min) {
+    .cbo-contact{
+        &:after{
+            width: 50%;
+        }
+        .contact-inner{
+            justify-content: space-between;
+        }
+        .contact-content{
+            width: 45%;
+            padding-left: 0;
+        }
+        .contact-form{
+            padding: 3.75rem 0;
+            width: 45%;
+
+            .form-inner{
+                max-width: 46.875rem;
+                margin: 0 auto;
+            }
+        }
+    } 
+}
+
+/* -------------------------------
+XLARGE SCREENS
+------------------------------- */
+@media (min-width:$screen-xl-min) {
+    .cbo-contact{
+        &:after{
+            width: calc(52% - -6.25rem)
+        }
+        .contact-content{
+            width: 33.333333%;
+        }
+        .contact-form{
+            width: 52%;
+
+            &:before{
+                margin-left: 0;
+                left: 55%;
+            }
+        }
+    } 
+}

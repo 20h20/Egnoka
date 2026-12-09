@@ -1,0 +1,245 @@
+@import "../../../src/scss/partials/variables";
+
+/* -------------------------------
+ACCORDION PICTURE COMPONENT
+------------------------------- */
+.cbo-accordionpicture {
+  position: relative;
+
+  &.accordionpicture--beige{
+    background: $colorbeige;
+    border-radius: $borderstandard;
+    width: calc(100% - 2rem);
+    margin-left: 1rem;
+
+    .accordionpicture-picture{
+      .picture-shape{
+        path{
+          fill: $colorbeige;
+        }
+      }
+    }
+    .accordionpicture-path{
+      left: -1rem;
+      top: 1.25rem;
+    }
+  }
+  .accordionpicture-title{
+    text-align: center;
+    width: 100%;
+    margin-bottom: 1.875rem;
+  }
+  .accordionpicture-picture{
+    padding-bottom: 65%;
+    margin-bottom: 1.875rem;
+    overflow: hidden;
+
+    .parallax-image {
+      height: 120%;
+      top: -20%;
+      border-radius: $borderstandard;
+    }
+    .picture-shape{
+      position: absolute;
+      z-index: 1;
+      width: 3.75rem;
+      height: 3.75rem;
+
+      path{
+        fill: $colorwhite;
+      }
+      &.shape--top{
+        top: -0.0625rem;
+        left: -0.0625rem;
+      }
+      &.shape--bottom{
+        bottom: -0.0625rem;
+        right: -0.0625rem;
+      }
+    }
+  }
+
+  .accordionpicture-list{
+    width: 100%;
+
+    .list-el{
+      padding: 1.25rem 0;
+      border-top: 0.0625rem solid rgba($colorbluedark, .1);
+      transition:.4s $easeinout;
+
+      &:last-child{
+        border-bottom: 0.0625rem solid rgba($colorbluedark, .1);
+      }
+      .el-wrapper{
+        .el-title{
+          display: flex;
+          justify-content: space-between;
+          align-items: center;
+          width: 100%;
+          text-align: left;
+          transition:.4s $easeinout;
+
+          i{
+            font-size: 0.875rem;
+            min-width: 2.5rem;
+            height: 2.5rem;
+            border-radius: 0.875rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-left: 1.25rem;
+            background: rgba($colorbluedark, .1);
+            color: rgba($colorbluedark, .5);
+            transition:.4s $easeinout;
+          }
+        }
+      }
+      .el-content{
+        overflow: hidden;
+        height: 0;
+        transition:.4s $easeinout;
+      }
+
+      &.el--open{
+        .el-wrapper{
+          .el-title{
+            color: $colorgold;
+
+            i{
+              background: rgba($colorbluedark, 1);
+              color: $colorwhite;
+              transform: rotate(180deg);
+            }
+          }
+        }
+        .el-content{
+          height: auto;
+          padding-top: 1.25rem;
+        }
+      }
+    }
+  }
+  .accordionpicture-path{
+    position: absolute;
+    top: -2.1875rem;
+    left: 0;
+    z-index: 1;
+    width: 3.375rem;
+  }
+}
+
+/* -------------------------------
+SMALL SCREENS
+------------------------------- */
+@media (min-width: $screen-sm-min) {
+  .cbo-accordionpicture {
+    &.accordionpicture--beige{
+      .accordionpicture-path{
+        top: 1.5rem;
+      }
+    }
+    .accordionpicture-path{
+      top: -4.75rem;
+      width: 5.625rem;
+    }
+  }
+}
+
+/* -------------------------------
+MEDIUM SCREENS
+------------------------------- */
+@media (min-width: $screen-md-min) {
+  .cbo-accordionpicture {
+    &.accordionpicture--beige{
+      border-radius: $borderbig;
+
+      &.accordionpicture--reverse{
+        .accordionpicture-path{
+          right: -1rem;
+        }
+      }
+    }
+    .accordionpicture-title{
+      margin-bottom: 3.75rem;
+    }
+    .accordionpicture-inner{
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+    }
+    .accordionpicture-picture{
+      width: 50%;
+      margin-bottom: 0;
+      padding-bottom: 32%;
+
+        .picture-shape{
+          width: 5.625rem;
+          height: 5.625rem;
+        }
+    }
+    .accordionpicture-path{
+      top: 2.5rem;
+    }
+    .accordionpicture-list{
+        width: 50%;
+        padding: 3.125rem 0 3.125rem 3.125rem;
+      }
+    }
+    &.accordionpicture--reverse{
+      .accordionpicture-inner{
+        flex-direction: row-reverse;
+      }
+      .accordionpicture-list {
+        padding: 3.125rem 3.125rem 3.125rem 0;
+      }
+      .accordionpicture-path{
+        left: inherit !important;
+        right: 0;
+        transform: scaleX(-1);
+      }
+    }
+}
+
+/* -------------------------------
+LARGE SCREENS
+------------------------------- */
+@media (min-width: $screen-lg-min) {
+  .cbo-accordionpicture {
+    &.accordionpicture--beige {
+      .accordionpicture-path{
+        top: 6.25rem;
+      }
+    }
+    .accordionpicture-path{
+      top: 0;
+      width: 8.125rem;
+    }
+  }
+}
+
+/* -------------------------------
+XLARGE SCREENS
+------------------------------- */
+@media (min-width: $screen-xl-min) {
+  .cbo-accordionpicture {
+    .accordionpicture-path{
+      top: -6.25rem;
+      width: 10.625rem;
+    }
+    .accordionpicture-picture{
+      .picture-shape{
+        width: 7.5rem;
+        height: 7.5rem;
+      }
+    }
+    .accordionpicture-list {
+      padding: 3.75rem 0 3.75rem 9.375rem;
+    }
+
+    &.accordionpicture--reverse{
+      .accordionpicture-list {
+        padding: 3.75rem 9.375rem 3.75rem 0;
+      }
+    }
+  }
+}

@@ -1,0 +1,15 @@
+@import "../../../src/scss/partials/variables";
+
+/* -------------------------------
+TEXT COMPONENT
+------------------------------- */
+.cbo-text{
+    &.text--small{
+        .cbo-container.container--medium{
+            max-width: 68rem;
+        }
+    }
+    &.text--beige{
+        background: $colorbeige;
+    }
+}

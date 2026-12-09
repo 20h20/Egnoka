@@ -1,0 +1,177 @@
+@import "../../../src/scss/partials/variables";
+
+/* -------------------------------
+HERO TEXTPICTURE COMPONENT 
+------------------------------- */
+.cbo-herotextpicture{
+    background: $colorbeige;
+    border-radius: $borderstandard;
+    overflow: hidden;
+    position: relative;
+    width: calc(100% - 2rem);
+    margin-left: 1rem;
+
+    .herotextpicture-inner{
+        z-index: 1;
+    }
+    .herotextpicture-list{
+        .list-inner{
+            display: flex;
+            align-items: flex-start;
+            margin: 0 -0.3125rem 1.875rem -0.3125rem;
+
+            .list-el{
+                width: 33.3333%;
+                padding-bottom: 60%;
+                border-radius: $bordersmall;
+                overflow: hidden;
+                margin: 0 0.3125rem;
+
+                &:nth-child(1),
+                &:nth-child(3){
+                    margin-top: 2.5rem;
+                }
+                .parallax-image {
+                    height: 114%;
+                    top: -12%;
+                }
+            }
+        }
+    }
+    .herotextpicture-content{
+        .herotextpicture-text{
+            max-width: 41.25rem;
+            margin-top: 1.875rem;
+        }
+        .button-container{
+            margin-top: 1.875rem;
+        }
+    }
+    .herotextpicture-path{
+        position: absolute;
+        bottom: -0.625rem;
+        left: -1.25rem;
+        display: block;
+        opacity: .3;
+
+        .path-inner {
+            fill: none;
+            stroke: $colorwhite;
+            stroke-miterlimit: 10;
+            stroke-width: 1.1875rem;
+            stroke-dasharray: 2000;
+            stroke-dashoffset: 2000;
+            transition: stroke-dashoffset 4s ease-out;
+        }
+    }
+}
+
+/* -------------------------------
+MEDIUM SCREENS
+------------------------------- */
+@media (min-width:$screen-md-min) {
+    .cbo-herotextpicture{
+        border-radius: $borderbig;
+
+        .herotextpicture-inner.cbo-container{
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            flex-direction: row-reverse;
+        }
+        .herotextpicture-list{
+            width: 50%;
+
+            .list-inner{
+                margin-bottom: 0;
+            }
+        }
+        .herotextpicture-content{
+            width: 50%;
+            padding-right: 1.25rem;
+        }
+        .herotextpicture-path{
+            width: 70%;
+            height: 114%;
+        }
+    }
+}
+
+/* -------------------------------
+LARGE SCREENS
+------------------------------- */
+@media (min-width:$screen-lg-min) {
+    .cbo-herotextpicture{
+        .herotextpicture-list{
+            .list-inner{
+                .list-el{
+                    min-width: 15rem;
+                    height: 21.875rem;
+                    padding: 0;
+                    margin: 0 0.625rem;
+
+                    &:nth-child(1),
+                    &:nth-child(3){
+                        margin-top: 3.75rem;
+                    }
+                }
+            }
+        }
+        .herotextpicture-content{
+            width: 45%;
+
+            .herotextpicture-title{
+                h1{
+                    font-size: 3.75rem;
+                    line-height: 3.75rem;
+                }
+            }
+        }
+    }
+}
+
+/* -------------------------------
+XLARGE SCREENS
+------------------------------- */
+@media (min-width:$screen-xl-min) {
+    .cbo-herotextpicture{
+        .herotextpicture-list{
+            position: relative;
+            height: 32.5rem;
+            margin-bottom: 6.25rem;
+            width: 50%;
+
+            .list-inner{
+                position: absolute;
+                width: calc(100vw - 40%);
+                height: 100%;
+
+                .list-el{
+                    min-width: 18.75rem;
+                    height: 100%;
+                    width: auto;
+
+                    &:nth-child(1),
+                    &:nth-child(3){
+                        margin-top: 6.25rem;
+                    }
+                    .parallax-image {
+                        height: 120%;
+                        top: -10%;
+                    }
+                }
+            }
+        }
+        .herotextpicture-content{
+            width: 50%;
+
+            .herotextpicture-title{
+                h1{
+                    font-size: 5rem;
+                    line-height: 5rem;
+                }
+            }
+        }
+    }
+}

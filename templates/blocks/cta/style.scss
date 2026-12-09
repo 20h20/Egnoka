@@ -1,0 +1,158 @@
+@import "../../../src/scss/partials/variables";
+
+/* -------------------------------
+CALL TO ACTION COMPONENT
+------------------------------- */
+.cbo-cta{
+    .cta-box{
+        background:$colorbluedark;
+        padding: 2.5rem 1.25rem;
+        border-radius: $borderstandard;
+        position: relative;
+
+        &:before{
+            content: '';
+            background: url(../../img/butterfly-yellow.png) no-repeat;
+            position: absolute;
+            top: -3.9375rem;
+            left: 1.25rem;
+            width: 4.375rem;
+            height: 4.375rem;
+            background-size: contain;
+          }
+        .box-content{
+            position: relative;
+            z-index: 2;
+            color: $colorwhite;
+            width: 100%;
+            text-align: center;
+
+            .content-tag{
+                display: flex;
+                align-items: center;
+                box-shadow: 0 0 0 0.0625rem rgba($colorwhite, .5) inset;
+                padding: 0.375rem 0.75rem 0.375rem 0.375rem;
+                color: rgba($colorwhite, .5);
+                margin: 0 auto 1.875rem;
+                border-radius: 99rem;
+                width: fit-content;
+                font-size: 0.75rem;
+
+                img{
+                    margin-right: 0.625rem;
+                    width: 6.25rem;
+                    height: auto;;
+                }
+            }
+            .content-title{
+                margin-bottom: 1.875rem;   
+            }
+            .content-text{
+                margin: 0 auto;
+            }
+            .button-container{
+                position: relative;
+                margin: 2.5rem auto 0;
+                width: fit-content;
+
+                &:before{
+                    content: '';
+                    background: url(../../img/arrow-draw.svg) no-repeat;
+                    position: absolute;
+                    top: -2.125rem;
+                    right: -0.625rem;
+                    width: 4.5rem;
+                    height: 2.0625rem;
+                    background-size: contain;
+                }
+            }
+        }
+        .box-picture{
+            display: none;
+        }
+    }
+}
+
+/* -------------------------------
+SMALL SCREENS
+------------------------------- */
+@media (min-width:$screen-sm-min) {
+    .cbo-cta{
+        .cta-box{
+            .box-content{
+                .button-container{
+                    &:before{
+                        right: -4.375rem;
+                    }
+                }
+            }
+        }
+    }
+}
+
+/* -------------------------------
+MEDIUM SCREENS
+------------------------------- */
+@media (min-width:$screen-md-min) {
+    .cbo-cta{
+        .cta-box{
+            padding: 2.5rem;
+            display: flex;
+            flex-wrap: wrap;
+
+            .box-content{
+                text-align: left;
+                width: 70%;
+                padding-right: 1.875rem;
+
+                .content-tag{
+                    margin: 0 0 1.875rem 0;
+                    font-size: 0.875rem;
+
+                    img{
+                        width: 8.125rem;
+                    }
+                }
+                .content-text{
+                    margin:0;
+                }
+                .button-container{
+                    margin: 2.5rem 0 0 0;
+                }
+            }
+            .box-picture{
+                display: block;
+                width: 30%;
+                position: absolute;
+                bottom: 0;
+                right: 1.25rem;
+                height: 100%;
+
+                img{
+                    object-position: bottom;
+                }
+            }
+        }
+    }
+}
+
+/* -------------------------------
+LARGE SCREENS
+------------------------------- */
+@media (min-width:$screen-lg-min) {
+    .cbo-cta{
+        .cta-box{
+            padding: 5rem 3.125rem;
+
+            .box-content{
+                width: 80%;
+            }
+            .box-picture{
+                width: 19.6875rem;
+                height: 31.875rem;
+                right: 1.25rem;
+                bottom: 0;
+            }
+        }
+    }
+}

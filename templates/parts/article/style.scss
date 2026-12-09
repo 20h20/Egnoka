@@ -1,0 +1,199 @@
+@import "../../../src/scss/partials/variables";
+
+/* -------------------------------
+ARTICLE BLOC MICRO COMPONENT
+------------------------------- */
+.articles-list{
+	.list-el{
+		margin: 2.5rem 0;
+		width: 100%;
+		height: 100%;
+
+		.el-inner{
+			display: block;
+			color: $colorbluedark;
+
+			.el-picture{
+				position: relative;
+				display: block;
+				padding-bottom: 51%;
+
+				img{
+					border-radius: $bordersmall;
+				}
+				&.picture--none{
+					background: $colorbluedark;
+					border-radius: $bordersmall;
+
+					img{
+						border-radius: 0;
+						width: 8.125rem;
+						height: auto;
+						top: 50%;
+						left: 50%;
+						margin: -1.5rem 0 0 -4.0625rem;
+					}
+				}
+				.picture-shape{
+					transform: rotate(-90deg);
+					position: absolute;
+					z-index: 1;
+					width: 5.25rem;
+					height: 5.25rem;
+					bottom: -0.0625rem;
+					left: -0.0625rem;
+
+					path{
+						fill: $colorwhite;
+					}
+				}
+				.picture-link{
+					width: 3.125rem;
+					height: 3.125rem;
+					background: $colorgold;
+					color: $colorwhite;
+					display: flex;
+					justify-content: center;
+					align-items: center;
+					position: absolute;
+					bottom: 0;
+					left: 0;
+					z-index: 2;
+					border-radius: 99rem;
+
+					i{
+						&.arrow-in{
+							display: none;
+						}
+					}
+				}
+			}
+			.el-content{
+				display: block;
+				padding-top: 1.25rem;
+				
+				.content-category{
+					margin: -0.3125rem;
+					display: flex;
+
+					.cbo-tag{
+						margin: 0.3125rem;
+					}
+				}
+				.content-title{
+					margin-top: 1.25rem;
+				}
+			}
+		}
+	}
+}
+
+/* -------------------------------
+SMALL SCREENS
+------------------------------- */
+@media (min-width: $screen-sm-min) {
+	.articles-list{
+		display: flex;
+		flex-wrap: wrap;
+
+		.list-el{
+			margin: 1.25rem 0;
+			padding: 0 0.625rem;
+			width: 50%;
+		}
+	}
+}
+
+/* -------------------------------
+MEDIUM SCREENS
+------------------------------- */
+@media (min-width: $screen-md-min) {
+	.articles-list{
+		.list-el{
+			width: 33.33333%;
+			padding: 0 0.9375rem;
+			margin: 0.9375rem 0;
+
+			.el-inner{
+				position: relative;
+
+				.el-content{
+					transition: all .4s;
+				}
+				.el-picture{
+					&:before{
+						content: '';
+						background: rgba($colorbluedark, .7);
+						position: absolute;
+						top: 0;
+						left: 0;
+						width: 100%;
+						height: 100%;
+						opacity: 0;
+						visibility: hidden;
+						border-radius: $bordersmall;
+						z-index: 1;
+						transition: all .4s;
+					}
+					.picture-link{
+						overflow: hidden;
+						transition: all .4s;
+
+						i {
+							position: absolute;
+							top: 50%;
+							left: 50%;
+							transform: translate(-50%, -50%);
+							transition: transform 0.35s ease;
+
+							&.arrow-out {
+								z-index: 2;
+							}
+							&.arrow-in {
+								display: block;
+								opacity: 0;
+								transform: translate(-50%, -50%) translate(-120%, 120%);
+							}
+						}
+					}
+				}
+			}
+			&:hover{
+				.el-picture{
+					&:before{
+						opacity: 1;
+						visibility: visible;
+					}
+					.picture-link{
+						i{
+							&.arrow-out {
+								transform: translate(-50%, -50%) translate(120%, -120%);
+								opacity: 0;
+							}
+							&.arrow-in {
+								opacity: 1;
+								transform: translate(-50%, -50%) translate(0, 0);
+							}
+						}
+					}
+				}
+				.el-inner{
+					.el-content{
+						color: $colorgold;
+					}
+				}
+			}
+		}
+	}
+}
+
+/* -------------------------------
+LARGE SCREENS
+------------------------------- */
+@media (min-width: $screen-xl-min) {
+	.articles-list{
+		.list-el{
+			width: 25%;
+		}
+	}
+}

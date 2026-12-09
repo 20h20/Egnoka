@@ -1,0 +1,96 @@
+@import "../../../src/scss/partials/variables";
+
+/* -------------------------------
+HERO SIMPLE COMPONENT
+------------------------------- */
+.cbo-herosimple{
+    background: $colorbeige;
+    border-radius: $borderstandard;
+    position: relative;
+    width: calc(100% - 2rem);
+    margin-left: 1rem;
+
+    &:after{
+        content: '';
+        background: url(../../img/herosimple-circles.svg) no-repeat center top;
+        position: absolute;
+        top: 0;
+        right: 0;
+        width: 100%;
+        background-size: contain;
+        height: 18.125rem;
+    }
+    .herosimple-content{
+        text-align: center;
+        z-index: 1;
+        position: relative;
+
+        .content-picture{
+            width: 5rem;
+            height: 5rem;
+            border-radius: 99rem;
+            overflow: hidden;
+            margin: 0 auto 1.25rem;
+
+            &.picture--testimonial{
+				border-radius: 0;
+                width: auto;
+				max-width: 12.5rem;
+
+                img{
+                    position: relative;
+                }
+			}
+        }
+        .content-picturetop{
+            height: auto;
+            width: 13.375rem;
+            margin: 0 auto 1.875rem;
+
+            img{
+                position: relative;
+            }
+        }
+        .content-title{
+            .title-page{
+                margin-top: 1.25rem;
+                display: block;
+                font-size: 0.875rem;
+                line-height: 1.625rem;
+            }
+        }
+        .content-text{
+            margin: 1.875rem auto 0;
+        }
+        .button-container{
+            margin-top: 3.125rem;
+        }
+    }
+}
+
+/* -------------------------------
+MEDIUM SCREENS
+------------------------------- */
+@media (min-width: $screen-md-min){
+    .cbo-herosimple{
+        border-radius: $borderbig;
+        min-height: 21.875rem;
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+
+        .herosimple-inner.cbo-container{
+            padding-top: 5rem;
+            padding-bottom: 5rem;
+        }
+        .herosimple-content{
+            .content-picture{
+                width: 7.5rem;
+                height: 7.5rem;
+            }
+            .content-text{
+                margin-top: 3.125rem;
+            }
+        }
+    }
+}

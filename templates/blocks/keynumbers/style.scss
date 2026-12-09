@@ -1,0 +1,145 @@
+@import "../../../src/scss/partials/variables";
+
+/* -------------------------------
+KEYNUMBERS COMPONENT
+------------------------------- */
+.cbo-keynumbers{
+  .keynumbers-title {
+    margin-bottom: 1.875rem;
+  }
+  .keynumbers-list{
+    margin-top: 3.125rem;
+
+    .list-el{
+      margin: 3.75rem 0;
+
+      .el-inner{
+        position: relative;
+        padding: 50% 0.875rem 0 0.875rem;
+
+        .inner-content{
+          position: relative;
+          width: 100%;
+          z-index: 1;
+          background: $colorbeige;
+          padding: 1.25rem;
+          bottom: -2.5rem;
+          border-radius: 0 $borderstandard $borderstandard $borderstandard;
+
+          .content-number{
+            font-size: 2.5rem;
+            line-height: 2.5rem;
+            color: $colorgold;
+            font-family: $fontsecondary;
+          }
+          .content-text {
+            margin-top: 0.625rem;
+          }
+        }
+        .inner-picture{
+          border-radius: $bordersmall;
+          overflow: hidden;
+          width: 100%;
+          height: 100%;
+          position: absolute;
+          top: 0;
+          left: 0;
+        }
+      }
+    }
+  }
+}
+
+/* -------------------------------
+SMALL SCREENS
+------------------------------- */
+@media (min-width:$screen-sm-min) {
+  .cbo-keynumbers{
+    .keynumbers-list{
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      margin: 0 -0.625rem;
+
+      .list-el{
+        width: 50%;
+        margin: 1.875rem 0;
+        padding: 0 0.625rem;
+
+        .el-inner{
+          height: 100%;
+
+          .inner-content{
+            height: 100%;
+          }
+        }
+      }
+    }
+  }
+}
+
+/* -------------------------------
+MEDIUM SCREENS
+------------------------------- */
+@media (min-width:$screen-md-min) {
+  .cbo-keynumbers{
+    .keynumbers-list{
+      margin: 0 -0.9375rem;
+
+      .list-el{
+        width: 33.33333%;
+      }
+    }
+  }
+}
+
+/* -------------------------------
+LARGE SCREENS
+------------------------------- */
+@media (min-width:$screen-lg-min) {
+  .cbo-keynumbers{
+    .keynumbers-list{
+      margin-top: 3.125rem;
+
+      .list-el{
+        .el-inner{
+          padding: 0;
+          height: initial;
+
+          .inner-content{
+            max-width: 20rem;
+            position: absolute;
+            top: -1.875rem;
+            height: fit-content;
+          }
+          .inner-picture{
+            position: relative;
+            padding-bottom: 68%;
+            margin-left: 1.875rem;
+            width: calc(100% - 1.875rem);
+          }
+        }
+        &:nth-child(2){
+          .el-inner{
+            .inner-content{
+              top: inherit;
+              bottom: -1.875rem;
+            }
+          }
+        }
+        &:nth-child(3){
+          .el-inner{
+            .inner-content{
+              left: inherit;
+              right: 0;
+              top: -1.875rem;
+            }
+            .inner-picture{
+              margin: 0 1.875rem 0 0;
+            }
+          }
+        }
+      }
+    }
+  }
+}

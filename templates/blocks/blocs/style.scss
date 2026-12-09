@@ -1,0 +1,144 @@
+@import "../../../src/scss/partials/variables";
+
+/* -------------------------------
+BLOCS SIMPLE COMPONENT
+------------------------------- */
+.cbo-blocs{
+  background: $colorbeige;
+  border-radius: $borderstandard; 
+  position: relative;
+  width: calc(100% - 2rem);
+  margin-left: 1rem;
+
+  &:after{
+    content: '';
+    background: url(../../img/buterfly-blue.png) no-repeat;
+    position: absolute;
+    bottom: -0.625rem;
+    right: 1.875rem;
+    width: 6.0625rem;
+    height: 5.6875rem;
+    background-size: contain;
+  }
+  .blocs-inner{
+    z-index: 2;
+  }
+  .blocs-title{
+    margin-bottom: 1.875rem;
+  }
+  .blocs-chapo{
+    margin-bottom: 3.125rem;
+  }
+  .blocs-list{
+    margin-top:  1.875rem;
+
+    .list-el{
+      margin: 2.5rem 0;
+
+      .el-inner{
+        .inner-top{
+          display: flex;
+          align-items: center;
+          margin-bottom: 0.9375rem;
+
+          .inner-icon{
+            width: 1.25rem;
+            height: 1.25rem;
+            margin-right: 0.875rem;
+          }
+          .inner-title{
+            font-size: 1.375rem;
+            line-height: 1.375rem;
+          }
+        }
+      }
+    }
+  }
+  .blocs-path{
+    display: none;
+  }
+}
+
+/* -------------------------------
+SMALL SCREENS
+------------------------------- */
+@media (min-width:$screen-sm-min) {
+  .cbo-blocs{
+    overflow: hidden;
+
+    .blocs-list{
+      display: flex;
+      flex-wrap: wrap;
+      margin: 2.5rem -0.9375rem -1.25rem -0.9375rem;
+
+      .list-el{
+        width: 50%;
+        margin: 1.25rem 0;
+        padding: 0 0.9375rem;
+      }
+    }
+    .blocs-path{
+      position: absolute;
+      bottom: -0.625rem;
+      right: -1.25rem;
+      display: block;
+      width: 31.25rem;
+      opacity: .1;
+
+      .path-inner {
+        fill: none;
+        stroke: $colorgold;
+        stroke-miterlimit: 10;
+        stroke-width: 1.1875rem;
+        stroke-dasharray: 2000;
+        stroke-dashoffset: 2000;
+        transition: stroke-dashoffset 4s ease-out;
+      }
+    }
+  }
+}
+
+/* -------------------------------
+MEDIUM SCREENS
+------------------------------- */
+@media (min-width:$screen-md-min) {
+  .cbo-blocs{
+    border-radius: $borderbig;
+
+    .blocs-list{
+      .list-el{
+        width: 33.333333%;
+      }
+    }
+  }
+}
+
+/* -------------------------------
+LARGE SCREENS
+------------------------------- */
+@media (min-width:$screen-lg-min) {
+  .cbo-blocs{
+    .blocs-list{
+      &.list--three{
+        .list-el{
+          width: 33.33333%;
+        }
+      }
+      .list-el{
+        width: 25%;
+
+        .el-inner {
+          .inner-top {
+            .inner-icon {
+              width: 1.875rem;
+              height: 1.875rem;
+            }
+          }
+        }
+      }
+    }
+    .blocs-path{
+      width: 50rem;
+    }
+  }
+}

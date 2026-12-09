@@ -1,0 +1,117 @@
+@import "../../../src/scss/partials/variables";
+
+/* -------------------------------
+BLOCS ENRICHIS COMPONENT
+------------------------------- */
+.cbo-blocsrich{
+  &.blocsrich--beige{
+    background: $colorbeige;
+    border-radius: $borderstandard;
+    width: calc(100% - 2rem);
+    margin-left: 1rem;
+
+    .blocsrich-list{
+      .list-el{
+        .el-inner{
+          background: $colorwhite;
+        }
+      }
+    }
+  }
+  .blocsrich-title{
+    margin: 0 auto 1.875rem;
+    text-align: center;
+    max-width: 68rem;
+  }
+  .blocsrich-chapo{
+    margin: 0 auto;
+    text-align: center;
+  }
+  .blocsrich-list{
+    margin-top: 3.125rem;
+
+    .list-el{
+      margin: 1.25rem 0;
+
+      .el-inner{
+        background: $colorbeige;
+        border-radius: $bordersmall;
+        padding: 1.25rem;
+
+        .inner-icon{
+          width: 1.875rem;
+          height: 1.875rem;
+          background: $colorgold;
+          border-radius: $borderxsmall;
+          padding: 0.4375rem;
+          margin-bottom: 2.5rem;
+
+          img{
+            position: relative;
+          }
+        }
+        .inner-content{
+          .inner-title{
+            margin-bottom: 1rem;
+          }
+        }
+      }
+    }
+  }
+}
+
+/* -------------------------------
+SMALL SCREENS
+------------------------------- */
+@media (min-width:$screen-sm-min) {
+  .cbo-blocsrich{
+    .blocsrich-list{
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      margin: 2.625rem -0.5rem -0.5rem -0.5rem;
+
+      .list-el{
+        width: 50%;
+        margin: 0.5rem 0;
+        padding: 0 0.5rem;
+
+        .el-inner{
+          height: 100%;
+          display: flex;
+          flex-wrap: wrap;
+          flex-direction: column;
+        }
+      }
+    }
+  }
+}
+
+/* -------------------------------
+MEDIUM SCREENS
+------------------------------- */
+@media (min-width:$screen-md-min) {
+  .cbo-blocsrich{
+    &.blocsrich--beige{
+      border-radius: $borderbig;
+    }
+    .blocsrich-list{
+      .list-el{
+        width: 33.333333%;
+      }
+    }
+  }
+}
+
+/* -------------------------------
+LARGE SCREENS
+------------------------------- */
+@media (min-width:$screen-lg-min) {
+  .cbo-blocsrich{
+    .blocsrich-list{
+      .list-el{
+        width: 25%;
+      }
+    }
+  }
+}

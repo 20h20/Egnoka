@@ -1,0 +1,250 @@
+@import "../../../src/scss/partials/variables";
+
+/* -------------------------------
+CASESTUDIES BLOC MICRO COMPONENT
+------------------------------- */
+.casestudies-list{
+	&.list--beige{
+		.list-el {
+			.el-picture{
+				.picture-shape{
+					path {
+						fill: $colorbeige;
+					}
+				}
+			}
+		}
+	}
+	.list-el{
+		margin: 1.25rem 0;
+		width: 100%;
+ 
+		.el-inner{
+			display: block;
+			color: $colorbluedark;
+			position: relative;
+			padding-bottom: 110%;
+			
+			.inner-content{
+				padding: 1rem;
+				position: absolute;
+				display: flex;
+				justify-content: space-between;
+				flex-direction: column;
+				width: 100%;
+				height: 100%;
+				top: 0;
+				left: 0;
+
+				.inner-category{
+					position: relative;
+					z-index: 1;
+
+					.cbo-tag {
+						color: $colorwhite;
+						border: 0.0625rem solid $colorwhite;
+						margin-left: 0.3125rem;
+					}
+				}
+			}
+			.el-content{
+				display: block;
+				padding: 1rem;
+				background: $colorwhite;
+				border-radius: $bordersmall;
+				z-index: 1;
+
+				.content-text{
+					margin-top: 0.875rem;
+					opacity: .5;
+					font-size: 16px;
+					line-height: 20px;
+				}
+			}
+		}
+		.el-picture{ 
+			position: absolute;
+			top: 0;
+			left: 0;
+			width: 100%;
+			height: 100%;
+			padding: 0;
+
+			img{
+				border-radius: $bordersmall;
+			}
+			&.picture--none{
+				background: $colorbluedark;
+				border-radius: $bordersmall;
+
+				img{
+					border-radius: 0;
+					width: 8.125rem;
+					height: auto;
+					top: 50%;
+					left: 50%;
+					margin: -1.5rem 0 0 -4.0625rem;
+				}
+			}
+			.picture-shape{
+				transform: rotate(90deg);
+				position: absolute;
+				z-index: 1;
+				width: 5.25rem;
+				height: 5.25rem;
+				top: -0.0625rem;
+				right: -0.0625rem;
+
+				path{
+					fill: $colorwhite;
+				}
+			}
+			.picture-link{
+				width: 3.125rem;
+				height: 3.125rem;
+				background: $colorgold;
+				color: $colorwhite;
+				display: flex;
+				justify-content: center;
+				align-items: center;
+				position: absolute;
+				z-index: 2;
+				top: 0;
+				right: 0;
+				border-radius: 99rem;
+
+				i{
+					&.arrow-in{
+						display: none;
+					}
+				}
+			}
+		}
+	}
+}
+
+/* -------------------------------
+SMALL SCREENS
+------------------------------- */
+@media (min-width: $screen-sm-min) {
+	.casestudies-list{
+		display: flex;
+		flex-wrap: wrap;
+
+		.list-el{
+			margin: 0.625rem 0;
+			padding: 0 0.625rem;
+			width: 50%;
+
+			.el-inner{
+				.el-content{
+					min-height: 9.375rem;
+				}
+			}
+		}
+	}
+}
+
+/* -------------------------------
+MEDIUM SCREENS
+------------------------------- */
+@media (min-width: $screen-md-min) {
+	.casestudies-list{
+		.list-el{
+			width: 33.33333%;
+			padding: 0 0.9375rem;
+			margin: 0.9375rem 0;
+		}
+	}
+}
+
+/* -------------------------------
+LARGE SCREENS
+------------------------------- */
+@media (min-width: $screen-lg-min) {
+	.casestudies-list{
+		.list-el{
+			.el-picture{
+				.picture-link{
+					overflow: hidden;
+					transition: all .4s;
+
+					i {
+						position: absolute;
+						top: 50%;
+						left: 50%;
+						transform: translate(-50%, -50%);
+						transition: transform 0.35s ease;
+
+						&.arrow-out {
+							z-index: 2;
+						}
+						&.arrow-in {
+							display: block;
+							opacity: 0;
+							transform: translate(-50%, -50%) translate(-120%, 120%);
+						}
+						
+					}
+				}
+			}
+			.el-inner{
+				position: relative;
+
+				&:before{
+					content: '';
+					background: rgba($colorbluedark, .7);
+					position: absolute;
+					top: 0;
+					left: 0;
+					width: 100%;
+					height: 100%;
+					opacity: 0;
+					visibility: hidden;
+					border-radius: $bordersmall;
+					z-index: 1;
+					transition: all .4s;
+				}
+				.el-content{
+					transition: all .4s;
+				}
+			}
+			&:hover{
+				.el-picture{
+					.picture-link{
+						i{
+							&.arrow-out {
+								transform: translate(-50%, -50%) translate(120%, -120%);
+								opacity: 0;
+							}
+							&.arrow-in {
+								opacity: 1;
+								transform: translate(-50%, -50%) translate(0, 0);
+							}
+						}
+					}
+				}
+				.el-inner{
+					&:before{
+						opacity: 1;
+						visibility: visible;
+					}
+					.el-content{
+						color: $colorgold;
+					}
+				}
+			}
+		}
+	}
+}
+
+/* -------------------------------
+XLARGE SCREENS
+------------------------------- */
+@media (min-width: 94.75rem) {
+	.casestudies-list{
+		.list-el{
+			width: 25%;
+		}
+	}
+}

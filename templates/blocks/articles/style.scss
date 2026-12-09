@@ -1,0 +1,71 @@
+@import "../../../src/scss/partials/variables";
+
+/* -------------------------------
+ARTICLES LIST COMPONENT
+------------------------------- */
+.cbo-articles{
+  &.articles--beige{
+    background: $colorbeige;
+    border-radius: $borderstandard;
+
+    .list-el {
+      .el-inner {
+        .el-picture {
+          .picture-shape {
+            path{
+              fill: $colorbeige;
+            }
+          }
+        }
+      }
+    }
+  }
+  .articles-head{
+    .articles-button{
+      margin-top: 1.875rem;
+    }
+  }
+  .articles-list{
+    margin-top: 3.125rem;
+
+    .slick-list{
+      width: 100%;
+    }
+  }
+}
+
+/* -------------------------------
+SMALL SCREENS
+------------------------------- */
+@media (min-width: $screen-sm-min){
+  .cbo-articles{
+    .articles-list{
+      margin: 1.875rem -0.625rem -1.25rem -0.625rem;
+    }
+  }
+}
+
+/* -------------------------------
+MEDIUM SCREENS
+------------------------------- */
+@media (min-width: $screen-md-min){
+  .cbo-articles{
+    &.articles--beige{
+      border-radius: $borderbig;
+      width: calc(100% - 2rem);
+      margin-left: 1rem;
+    }
+    .articles-head{
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+
+      .articles-button{
+        margin: 0 0 0 1.875rem;
+      }
+    }
+    .articles-list{
+      margin: 1.875rem -0.9375rem -1.25rem -0.9375rem;
+    }
+  }
+}

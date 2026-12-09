@@ -1,0 +1,230 @@
+@import "../../../src/scss/partials/variables";
+
+/* -------------------------------
+TABLE COMPARATOR COMPONENT
+------------------------------- */
+.cbo-comparator {
+  .comparator-title {
+    text-align: center;
+  }
+  .comparator-table {
+    margin: 3.125rem auto 0;
+    text-align: center;
+    padding: 0.625rem;
+
+    table{
+      width: 100%;
+      border-collapse: collapse;
+      table-layout: auto;
+
+      thead{
+        position: sticky;
+        top: 4rem;
+
+        tr{
+          th{
+            &:nth-child(2){
+              border-top-left-radius: $bordersmall;
+            }
+            &:last-child{
+              border-top-right-radius: $bordersmall;
+            }
+          }
+        }
+      }
+      tr{
+        td:first-child,
+        th:first-child {
+          display: none;
+        }
+        th{
+          background: $colorgold;
+          color: $colorwhite;
+          padding: 0.625rem;
+          height: 3.75rem;
+          border: 0.0625rem solid $colorwhite;
+          border-top: none;
+          border-bottom: none;
+          font-weight: bold;
+          position: relative;
+
+          &:first-child {
+            border-top-left-radius: 0.625rem; /* coin gauche supérieur */
+        }
+        }
+        td{
+          border: 0.0625rem solid $colorbeige;
+          padding: 0.625rem;
+        }
+      }
+      tbody{
+        font-size: 1rem;
+    
+        tr{
+          &:nth-child(odd) {
+            display: table-row;
+            background: $colorbeige;
+          }
+          .table-label{
+            font-weight: bold;
+          }
+          &.compare-row {
+            background: $colorwhite;           
+          }
+          td{
+            height: 3.75rem;
+
+            &.stars-cell{
+              width: 20%;
+
+              .cell-inner{
+                display: flex;
+                justify-content: center;
+
+                i{
+                  margin: 0 0.125rem;
+                  font-size: 0.75rem;
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}
+
+/* -------------------------------
+MEDIUM SCREENS
+------------------------------- */
+@media (min-width: $screen-md-min) {
+  .cbo-comparator {
+    .comparator-table {
+      position: relative;
+
+      &:after{
+        content: '';
+        background: url(../../img/bee.png) no-repeat;
+        position: absolute;
+        bottom: -0.25rem;
+        right: -0.1875rem;
+        width: 3.75rem;
+        height: 2.625rem;
+        background-size: contain;
+        z-index: 1;
+      }
+      table{
+        border-collapse: separate;
+        border-spacing: 0.625rem 0;
+
+        thead{
+          position: relative;
+          top: 0;
+          border: none;
+
+          tr{
+            th{
+              background: none;
+              color: $colorbluedark;
+              border-radius: $bordersmall $bordersmall 0 0;
+              border: none;
+              box-shadow: 0 0 0 0.0625rem $colorgold inset;
+
+              &:first-child{
+                box-shadow: 0 0 0 0 $colorgold inset;
+              }
+              &.col--highlight{
+                background: $colorgold;
+                color: $colorwhite;
+                border: none;
+                border-bottom: 0.0625rem solid $colorwhite;
+              }
+            }
+          }
+        }
+        tr{
+          td:first-child,
+          th:first-child {
+            display: block;
+          }
+        }
+        tbody{
+          position: relative;
+
+          &:after{
+            content: '';
+            background: $colorbeige;
+            width: calc(100% - -0.625rem);
+            height: calc(100% - 1.25rem);
+            position: absolute;
+            top: 0;
+            left: 0;
+            z-index: -1;
+            border-radius: $bordersmall;
+          }
+          tr{
+            &:nth-child(odd) {
+              display: none;
+            }
+            .table-label{
+              font-weight: bold;
+            }
+            &.compare-row{
+              background: none;
+              position: relative;
+
+              &:last-child{
+                td{
+                  &.stars-cell {
+                    height: 5rem;
+                    border-radius: 0 0 $bordersmall $bordersmall;
+                  }
+                }
+              }
+              &:after{
+                content: '';
+                background: $colorwhite;
+                width: calc(100% - 0.625rem);
+                height: 0.0625rem;
+                position: absolute;
+                bottom: 0;
+                left: 0;
+              }
+              .compare-label{
+                text-align: left;
+                display: flex;
+                align-items: center;
+                border: none;
+              }
+            }
+            td{
+              text-align: center;
+
+              &.stars-cell {
+                position: relative;
+                z-index: 1;
+                background: $colorwhite;
+                width: 20%;
+                border: 0.0625rem solid $colorgold;
+                border-top: 0rem solid $colorgold;
+
+                .cell-inner{
+                  i{
+                    font-size: 1rem;
+                  }
+                }
+                &.cell--highlight{
+                  background: $colorgold;
+                  color: $colorwhite;
+                  border-bottom: 0.0625rem solid $colorwhite;
+                  border-left: 0;
+                  border-right: 0;
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

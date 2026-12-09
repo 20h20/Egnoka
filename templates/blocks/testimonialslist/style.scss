@@ -1,0 +1,103 @@
+@import "../../../src/scss/partials/variables";
+
+/* -------------------------------
+TESTIMONIALS LIST COMPONENT
+------------------------------- */
+.cbo-testimonialslist{
+    .testimonialslist-title{
+        margin-bottom: 1.875rem;
+        text-align: center;
+    }
+    .testimonialslist-chapo{
+        margin: 0 auto 3.125rem;
+        text-align: center;
+    }
+    .testimonialslist-list{
+        margin: -0.625rem 0;
+
+        &:not(.slick-slider){
+            display: flex;
+            overflow: hidden;
+      
+            .testimonial-box{
+              width: 100%;
+              min-width: 100%;
+              margin: 1.25rem !important;
+            }
+        }
+        .testimonial-box{
+            margin: 0.625rem 0;
+        }
+        &.testimonialslist--relation{
+            .testimonial-box{
+                height: 100%;
+                margin: 0;
+
+                .box-inner{
+                    display: flex;
+                    flex-direction: column;
+                    height: 100%;
+
+                    .box-content{
+                        display: flex;
+                        flex: 1;
+                    }
+                }
+            }
+        }
+    }
+}
+
+/* -------------------------------
+SMALL SCREENS
+------------------------------- */
+@media (min-width:$screen-sm-min) {
+    .cbo-testimonialslist{
+        .testimonialslist-list{
+            &.testimonialslist--relation{
+                .testimonial-box{
+                    .box-inner{
+                        flex-direction: inherit;
+                    }
+                }
+            }
+        }
+    }
+}
+
+/* -------------------------------
+LARGE SCREENS
+------------------------------- */
+@media (min-width:$screen-lg-min) {
+    .cbo-testimonialslist{
+        .testimonialslist-title{
+            margin-bottom: 3.125rem;
+        }
+        .testimonialslist-list{
+            margin: 0 -0.625rem;
+            display: flex;
+            flex-wrap: wrap;
+
+            &:not(.slick-slider){          
+                .testimonial-box{
+                  width: 50%;
+                  min-width: 50%;
+                  margin: 1.25rem 0 !important;
+                }
+            }
+            .testimonial-box{
+                width: 50%;
+                padding: 0 0.625rem;
+
+                .box-inner{
+                    height: 100%;
+
+                    .box-picture{
+                        width: 40%;
+                        height: auto;
+                    }
+                }
+            }
+        }
+    }
+}

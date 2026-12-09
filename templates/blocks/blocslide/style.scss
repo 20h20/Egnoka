@@ -1,0 +1,129 @@
+@import "../../../src/scss/partials/variables";
+
+/* -------------------------------
+TEXT PICTURE COMPONENT
+------------------------------- */
+.cbo-blocslide {
+  .blocslide-content{
+    .blocslide-title{
+      margin-bottom: 1.875rem;
+    }
+  }
+
+  .blocslide-list{
+    margin-top: 3.125rem;
+
+    .list-el{
+      margin: 1.25rem 0;
+      position: relative;
+
+      .el-inner{
+        padding: 1.25rem;
+        background: $colorbeige;
+        border-radius: $borderstandard;
+        position: relative;
+
+        .inner-top{
+          text-align: center;
+          margin-bottom: 1.875rem;
+
+          .inner-picture{
+            margin: 0 auto 1.25rem;
+            width: 5.125rem;
+            height: auto;
+
+            img{
+              position: relative;
+            }
+          }
+        }
+      }
+      .el-arrow{
+        position: absolute;
+        bottom: -1.875rem;
+        right: 1.25rem;
+        width: 4.125rem;
+        z-index: 2;
+        transform: rotate(-23deg);
+
+        fill: $colorgold;
+      }
+      &:last-child{
+        .el-arrow{
+          display: none;
+        }
+      }
+      &:nth-child(2n){
+        .el-arrow{
+          transform: scaleX(-1);
+          left: 1.25rem;
+          right: inherit;
+        }
+      }
+    }
+  }
+}
+/* -------------------------------
+SMALL SCREENS
+------------------------------- */
+@media (min-width: $screen-sm-min) {
+  .cbo-blocslide {
+    .blocslide-inner.cbo-container{
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+    }
+    .blocslide-content{
+      width: 50%;
+      padding-right: 3.125rem;
+      height: fit-content;
+      position: sticky;
+      top: 5.25rem;
+    }
+    .blocslide-list{
+      width: 50%;
+      margin: -1.25rem 0;
+
+      .list-el{
+        .el-inner{
+          padding: 2.5rem;
+
+          .inner-top{
+            display: flex;
+            justify-content: space-between;
+
+            .inner-picture{
+              margin: 0 1.25rem 0 0;
+            }
+          }
+        }
+      }
+    }
+  }
+}
+
+/* -------------------------------
+LARGE SCREENS
+------------------------------- */
+@media (min-width: $screen-lg-min) {
+  .cbo-blocslide {
+    .blocslide-content{
+      top: 7.625rem;
+      padding-right: 0;
+    }
+    .blocslide-list{
+      width: 45%;
+    }
+  }
+}
+
+/* -------------------------------
+XLARGE SCREENS
+------------------------------- */
+@media (min-width: $screen-xl-min) {
+  .cbo-blocslide {
+    .blocslide-list{
+      width: 42%;
+    }
+  }
+}

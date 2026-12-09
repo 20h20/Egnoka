@@ -1,0 +1,200 @@
+@import "../../../src/scss/partials/variables";
+
+/* -------------------------------
+EXPERTS SLIDER COMPONENT
+------------------------------- */
+.cbo-expertslider{
+  margin-top: 4.375rem;
+  margin-bottom: 4.375rem;
+
+  .expertslider-inner.cbo-container{
+    overflow: hidden;
+    margin-top: 0;
+    margin-bottom: 0;
+  }
+  .expertslider-title{
+    text-align: center;
+  }
+  .expertslider-list{
+    margin-top: 3.125rem;
+
+    &:not(.slick-slider){
+      display: flex;
+      overflow: hidden;
+
+      .list-el{
+        width: 25%;
+        min-width: 25%;
+        margin: 0 0.625rem;
+      }
+    }
+    .slick-list{
+      overflow: visible;
+
+      .slick-track{
+        align-items: center;
+
+        .slick-slide{
+          width: 19.0625rem;;
+        }
+      }
+    }
+    .list-el{
+      .el-inner{
+        height: 28.125rem;
+        min-height: 28.125rem;
+        overflow: hidden;
+        margin: 0 0.3125rem;
+        color: $colorwhite;
+        position: relative;
+        display: flex;
+        flex-direction: column;
+        border-radius: $bordersmall;
+
+        .inner-picture{
+          position: absolute;
+          left: 0;
+          top: 0;
+          z-index: 0;
+          height: 100%;
+          width: 100%;
+          overflow: hidden;
+
+          &:after{
+            content: '';
+            background: linear-gradient(0deg,rgba($colorbluedark, .7) 0%, rgba($colorbluedark, 0) 100%);
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+          }
+        }
+        .inner-content{
+          display: flex;
+          flex-direction: column;
+          width: 100%;
+          margin-top: auto;
+          position: relative;
+          z-index: 1;
+          color: $colorwhite;
+          text-shadow: 0.0625rem 0.0625rem 0.25rem rgba($colorbluedark, .1);
+          padding: 1rem 1.5rem;
+
+          .content-name{
+            font-weight: bold;
+            margin-bottom: 0.625rem;
+            font-size: 1.25rem;
+          }
+        }
+      }
+    }
+  }
+  .expertslider-button{
+    margin-top: 1.875rem;
+    text-align: center;
+
+    position: relative;
+    z-index: 2;
+  }
+  .expertslider-path{
+    display: none;
+  }
+}
+
+/* -------------------------------
+SMALL SCREENS
+------------------------------- */
+@media (min-width: $screen-sm-min) {
+  .cbo-expertslider{
+    margin-top: 6.25rem;
+    margin-bottom: 6.25rem;
+  }
+}
+
+/* -------------------------------
+LARGE SCREENS
+------------------------------- */
+@media (min-width: $screen-lg-min){
+  .cbo-expertslider{
+    overflow: hidden;
+    position: relative;
+    margin-top: 7.5rem;
+    margin-bottom: 7.5rem;
+
+    .expertslider-list{
+      position: relative;
+      z-index: 1;
+
+      .slick-list{
+        .slick-track{  
+          .slick-slide{
+            transform: scale(0.7);
+            transform-origin: center;
+            cursor: grab;
+            transition: all .4s;
+
+            &.slick-current {
+              transform: scale(1);
+            }
+            &.is-prev-1,
+            &.is-next-1 {
+              transform-origin: center;
+              transform: scale(0.85);
+            }
+            &.is-next-2{
+              transform-origin: center left;
+            }
+            &.is-prev-2{
+              transform-origin: center right;
+            }
+          }
+        }
+      }
+      .list-el{
+        .el-inner{
+          height: 31.25rem;
+          min-height: 31.25rem;
+          margin: 0;
+        }
+      }
+      .slick-dots{
+        margin-top: 3.75rem;
+      }
+    }
+    .expertslider-button{
+      margin: -2.1875rem -2.8125rem 0 0;
+      text-align: right;
+      float: right;
+      width: fit-content;
+    }
+    .expertslider-path{
+      display: block;
+      position: absolute;
+      bottom: 9.375rem;
+      left: -1.25rem;
+      width: calc(100% - -2.5rem);
+      display: block;
+      opacity: .3;
+  
+      .path-inner {
+          fill: none;
+          stroke: $colorgold;
+          stroke-miterlimit: 10;
+          stroke-width: 1.1875rem;
+          stroke-dashoffset: 2000;
+          transition: stroke-dashoffset 4s ease-out;
+      }
+    }
+  }
+}
+
+/* -------------------------------
+XLARGE SCREENS
+------------------------------- */
+@media (min-width: $screen-xl-min) {
+  .cbo-expertslider{
+    margin-top: 9.375rem;
+    margin-bottom: 9.375rem;
+  }
+}

@@ -1,0 +1,98 @@
+@import "../../../src/scss/partials/variables";
+
+/* -------------------------------
+GALLERY COMPONENT
+------------------------------- */
+.cbo-gallery{
+  text-align: center;
+
+  .gallery-inner.cbo-container{
+    overflow: hidden;
+    max-width: 100%;
+    padding: 0;
+  }
+  .gallery-title{
+    max-width: 75rem;
+    margin: 0 auto 1.875rem;
+    padding: 0 1.25rem;
+  }
+  .gallery-chapo{
+    margin: 0 auto;
+    padding: 0 1.25rem;
+  }
+  .gallery-list{
+    margin-top: 3.125rem;
+
+    &:not(.slick-slider){
+      display: flex;
+      overflow: hidden;
+
+      .list-el{
+        width: 100%;
+        min-width: 100%;
+        margin: 0 0.625rem;
+      }
+    }
+    .slick-list{
+      .slick-track{
+        margin: 0 -0.625rem;
+
+        .slick-slide{
+          margin: 0 0.625rem;
+        }
+      }
+    }
+    .list-el{
+      .el-inner {
+        padding-bottom: 100%;
+        border-radius: $borderstandard;
+        overflow: hidden;
+      }
+    }
+  }
+}
+/* -------------------------------
+SMALL SCREENS
+------------------------------- */
+@media (min-width: $screen-sm-min){
+  .cbo-gallery{
+    .gallery-list{
+      &:not(.slick-slider){
+        .list-el{
+          width: 50%;
+          min-width: 50%;
+        }
+      }
+    }
+  }
+}
+/* -------------------------------
+MEDIUM SCREENS
+------------------------------- */
+@media (min-width: $screen-md-min){
+  .cbo-gallery{
+    .gallery-list{
+      &:not(.slick-slider){
+        .list-el{
+          width: 33.33333%;
+          min-width: 33.33333%;
+        }
+      }
+    }
+  }
+}
+/* -------------------------------
+LARGE SCREENS
+------------------------------- */
+@media (min-width: $screen-lg-min){
+  .cbo-gallery{
+    .gallery-list{
+      &:not(.slick-slider){
+        .list-el{
+          width: 25%;
+          min-width: 25%;
+        }
+      }
+    }
+  }
+}
