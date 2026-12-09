@@ -96,5 +96,67 @@
 		}
 	}
 	add_action('admin_init', 'wpc_redirect_comments_page');
+
+
+	/* ************************* */
+	// Désactivation complète des commentaires, pings et trackbacks
+	// (les robots postent directement sur wp-comments-post.php, XML-RPC ou l'API REST)
+	/* ************************* */
+	// Fermeture des commentaires et pings sur tous les contenus
+	add_filter('comments_open', '__return_false', 20);
+	add_filter('pings_open', '__return_false', 20);
+
+	// Masque les commentaires existants en front
+	add_filter('comments_array', '__return_empty_array', 10);
+
+	// Retire le support des commentaires et trackbacks de tous les types de contenu
+	add_action('init', function() {
+		foreach (get_post_types() as $post_type) {
+			if (post_type_supports($post_type, 'comments')) {
+				remove_post_type_support($post_type, 'comments');
+				remove_post_type_support($post_type, 'trackbacks');
+			}
+		}
+	}, 100);
+
+	// Bloque l'accès direct au script d'envoi de commentaire
+	add_action('pre_comment_on_post', function() {
+		wp_die('Les commentaires sont désactivés.', '', ['response' => 403]);
+	});
+
+	// XML-RPC : désactivation complète (évite le brute-force via system.multicall)
+	add_filter('xmlrpc_enabled', '__return_false');
+	add_filter('xmlrpc_methods', '__return_empty_array');
+	add_filter('wp_headers', function($headers) {
+		unset($headers['X-Pingback']);
+		return $headers;
+	});
+
+	// API REST : suppression des routes de commentaires
+	add_filter('rest_endpoints', function($endpoints) {
+		unset($endpoints['/wp/v2/comments'], $endpoints['/wp/v2/comments/(?P<id>[\d]+)']);
+		return $endpoints;
+	});
+
+
+	/* ************************* */
+	// Anti-énumération des identifiants de connexion
+	/* ************************* */
+	// API REST : routes utilisateurs réservées aux connectés (Gutenberg en a besoin)
+	add_filter('rest_endpoints', function($endpoints) {
+		if (!is_user_logged_in()) {
+			unset($endpoints['/wp/v2/users'], $endpoints['/wp/v2/users/(?P<id>[\d]+)']);
+		}
+		return $endpoints;
+	});
+
+	// ?author=1 et archives auteur (/author/identifiant/) redirigés vers l'accueil
+	// Priorité 1 : avant redirect_canonical qui révèlerait l'identifiant dans l'URL
+	add_action('template_redirect', function() {
+		if (is_author() || isset($_GET['author'])) {
+			wp_safe_redirect(home_url('/'), 301);
+			exit;
+		}
+	}, 1);
 	
 ?>

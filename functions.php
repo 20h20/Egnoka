@@ -368,4 +368,19 @@
 	
 		return $crumbs;
 	}, 10, 2 );
+
+
+	/* ************************* */
+	/* Security headers HTTP */
+	/* ************************* */
+	add_action('send_headers', function() {
+		if (is_admin()) return;
+		header('X-Content-Type-Options: nosniff');
+		header('X-Frame-Options: SAMEORIGIN');
+		header('Referrer-Policy: strict-origin-when-cross-origin');
+		header('Permissions-Policy: camera=(), microphone=(), geolocation=()');
+		if (is_ssl()) {
+			header('Strict-Transport-Security: max-age=31536000');
+		}
+	});
 ?>
