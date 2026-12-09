@@ -155,7 +155,7 @@ module.exports = function (grunt) {
       },
 
       admin: {
-        files: ["<%= path_src %>scss/components/micros/_back-office.scss"],
+        files: ["<%= path_src_styles %>admin.scss", "<%= path_src_styles %>components/micros/_back-office.scss"],
         tasks: ["sass:admin", "postcss:admin"]
       },
 
@@ -190,8 +190,8 @@ module.exports = function (grunt) {
   /*        BUILD             */
   /* ------------------------ */
   grunt.registerTask("build", [
-    "sass:blocks", "sass:parts", "sass:global",
-    "postcss:blocks", "postcss:parts", "postcss:global",
+    "sass:blocks", "sass:parts", "sass:global", "sass:admin",
+    "postcss:blocks", "postcss:parts", "postcss:global", "postcss:admin",
     "concat:gutenberg",
     "webfont"
   ]);

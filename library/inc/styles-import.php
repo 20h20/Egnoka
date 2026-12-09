@@ -174,33 +174,93 @@
 
 
     /* ---------------------------------------------------- */
-    /*  ADMIN CSS                                            */
+    /*  STYLES DE L'ÉDITEUR GUTENBERG                       */
     /* ---------------------------------------------------- */
-    function admin_css(){
-        wp_enqueue_style(
-            'gutenberg-styles',
-            get_template_directory_uri() . '/library/css/gutenberg.min.css'
-        );
+    /* L'éditeur s'affiche dans une iframe : seuls les styles déclarés via
+       add_editor_style() y sont injectés (et préfixés par .editor-styles-wrapper). */
+    add_theme_support('editor-styles');
+    add_editor_style('library/css/style.min.css');
+    add_editor_style('library/css/gutenberg.min.css');
 
-        wp_enqueue_style(
-            'backoffice',
-            get_template_directory_uri() . '/library/css/style.min.css'
-        );
+    foreach (glob(get_stylesheet_directory() . '/library/css/parts/*.min.css') ?: [] as $part_css_file) {
+        add_editor_style('library/css/parts/' . basename($part_css_file));
     }
-    add_action('admin_print_styles', 'admin_css', 11);
+
+    add_editor_style('library/css/admin.min.css');
 
 
-    /* Charger les CSS des parts dans l’admin (éditeur) */
-    add_action('admin_enqueue_scripts', function() {
+    /* Ajoute la classe "cbo-cms" au <body> de chaque iframe TinyMCE (WYSIWYG ACF) */
+    function cbo_editor_body_class($mce_init) {
+        $mce_init['body_class'] = trim(($mce_init['body_class'] ?? '') . ' cbo-cms');
+
+        $style_url = get_stylesheet_directory_uri() . '/library/css/style.min.css';
+        if (empty($mce_init['content_css'])) {
+            $mce_init['content_css'] = $style_url;
+        } elseif (strpos($mce_init['content_css'], 'style.min.css') === false) {
+            $mce_init['content_css'] .= ',' . $style_url;
+        }
+
+        return $mce_init;
+    }
+    add_filter('tiny_mce_before_init', 'cbo_editor_body_class');
+
+    /* Vecteur secondaire : mce_css couvre les instances créées via mceAddEditor JS */
+    add_filter('mce_css', function($stylesheets) {
+        $style_url = get_stylesheet_directory_uri() . '/library/css/style.min.css';
+        if (strpos($stylesheets, 'style.min.css') === false) {
+            $stylesheets .= ($stylesheets ? ',' : '') . $style_url;
+        }
+        return $stylesheets;
+    });
+
+
+    /* ---------------------------------------------------- */
+    /*  STYLES DES BLOCS ET PARTS DANS L'ÉDITEUR            */
+    /* ---------------------------------------------------- */
+    add_action('enqueue_block_editor_assets', function() {
+        // Annule les marges/max-width WP core ajoutées via :where(.wp-block)
+        wp_register_style('cbo-editor-overrides', false);
+        wp_enqueue_style('cbo-editor-overrides');
+        wp_add_inline_style('cbo-editor-overrides', '.wp-block { max-width: none; margin-top: 0; margin-bottom: 0; }');
+
+        // Blocs : un seul fichier concaténé
+        $gutenberg_file = get_stylesheet_directory() . '/library/css/gutenberg.min.css';
+        if (file_exists($gutenberg_file)) {
+            wp_enqueue_style(
+                'editor-blocks-gutenberg',
+                get_stylesheet_directory_uri() . '/library/css/gutenberg.min.css',
+                [],
+                filemtime($gutenberg_file)
+            );
+        }
+
+        // Parts
         $css_parts_path = get_stylesheet_directory() . '/library/css/parts/';
         $css_parts_url  = get_stylesheet_directory_uri() . '/library/css/parts/';
-        foreach (glob($css_parts_path . '*.min.css') as $file) {
+        foreach (glob($css_parts_path . '*.min.css') ?: [] as $file) {
             $part_name = basename($file, '.min.css');
             wp_enqueue_style(
-                'admin-part-' . $part_name,
+                'editor-part-' . $part_name,
                 $css_parts_url . $part_name . '.min.css',
                 [],
                 filemtime($file)
+            );
+        }
+    });
+
+
+    /* ---------------------------------------------------- */
+    /*  STYLES DU DASHBOARD                                 */
+    /* ---------------------------------------------------- */
+    add_action('admin_enqueue_scripts', function() {
+        $admin_css_file = get_stylesheet_directory() . '/library/css/admin.min.css';
+
+        if (file_exists($admin_css_file)) {
+            wp_enqueue_style(
+                'cbo-admin-styles',
+                get_stylesheet_directory_uri() . '/library/css/admin.min.css',
+                [],
+                filemtime($admin_css_file)
             );
         }
     });

@@ -35,7 +35,7 @@
 </head>
 <body <?php body_class(); ?> itemscope itemtype="http://schema.org/WebPage">
 
-	<header class="toto" role="banner" itemscope itemtype="http://schema.org/WPHeader">
+	<header role="banner" itemscope itemtype="http://schema.org/WPHeader">
 		<div class="header-inner cbo-container container--nomargin">
 			<a class="header-logo cbo-picture-contain" title="Accueil - <?php echo get_bloginfo('description'); ?>" href="<?php echo home_url(); ?>" itemprop="url">
 				<img
