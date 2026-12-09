@@ -25,6 +25,6 @@ jobs:
           options: '
             --exclude ".git" --exclude ".github" --exclude ".gitignore" --exclude ".claude" --exclude ".DS_Store" --exclude "node_modules" --exclude "package.json" --exclude "package-lock.json" --exclude "Gruntfile.js" --exclude "README.md"'
           src: '.'
-          dest: 'julienbrh@ftp.cluster015.hosting.ovh.net:/home/julienbrh/tgelso/wp-content/themes/thomasG'
+          dest: 'julienbrh@ftp.cluster015.hosting.ovh.net:/home/julienbrh/egnoka/wp-content/themes/Egnoka'
       - name: Display status from deploy
         run: echo "${{ steps.deploy_staging.outputs.status }}"
