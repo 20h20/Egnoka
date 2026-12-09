@@ -33,7 +33,7 @@
 		$headerbtn	= get_field('header_btn', 'option');
 	?>
 </head>
-<body <?php body_class(); ?> itemscope itemtype="http://schema.org/WebPage">
+<body <?php body_class('cbo-body'); ?> itemscope itemtype="http://schema.org/WebPage">
 
 	<header role="banner" itemscope itemtype="http://schema.org/WPHeader">
 		<div class="header-inner cbo-container container--nomargin">
