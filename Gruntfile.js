@@ -114,6 +114,22 @@ module.exports = function (grunt) {
       }
     },
 
+    /* ------------------------ */
+    /*   JS : libs + scripts    */
+    /* ------------------------ */
+    uglify: {
+      scripts: {
+        files: {
+          "<%= path_dist %>js/scripts.js": [
+            "<%= path_src %>js/libs/jquery.core.js",
+            "<%= path_src %>js/libs/slick.js",
+            "<%= path_src %>js/libs/move.js",
+            "<%= path_src %>js/scripts.js"
+          ]
+        }
+      }
+    },
+
     /* Icons font */
     webfont: {
       icons: {
@@ -138,6 +154,11 @@ module.exports = function (grunt) {
     /* ------------------------ */
     watch: {
       options: { spawn: false },
+
+      scripts: {
+        files: ["<%= path_src %>js/**/*.js"],
+        tasks: ["uglify:scripts"]
+      },
 
       iconfont: {
         files: "<%= path_src %>icons/*.svg",
@@ -174,6 +195,7 @@ module.exports = function (grunt) {
   grunt.loadNpmTasks("grunt-contrib-concat");
   grunt.loadNpmTasks("grunt-sass");
   grunt.loadNpmTasks("grunt-postcss");
+  grunt.loadNpmTasks("grunt-contrib-uglify");
 
   /* ------------------------ */
   /*       DEFAULT            */
@@ -182,6 +204,7 @@ module.exports = function (grunt) {
     "sass:blocks", "sass:parts", "sass:global", "sass:admin",
     "postcss:blocks", "postcss:parts", "postcss:global", "postcss:admin",
     "concat:gutenberg",
+    "uglify:scripts",
     "webfont",
     "watch"
   ]);
@@ -193,6 +216,7 @@ module.exports = function (grunt) {
     "sass:blocks", "sass:parts", "sass:global", "sass:admin",
     "postcss:blocks", "postcss:parts", "postcss:global", "postcss:admin",
     "concat:gutenberg",
+    "uglify:scripts",
     "webfont"
   ]);
 };
